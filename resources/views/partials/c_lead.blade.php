@@ -17,9 +17,11 @@
             </div>
             <form class="c-form" method="POST" action="{{ url('/contact') }}">
                 @csrf
-                <label>Name<input name="name" type="text" autocomplete="name" placeholder="Sarah Collins" required></label>
-                <label>Work email<input name="email" type="email" autocomplete="email" placeholder="sarah@company.co.uk" required></label>
-                <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123"></label>
+                @if(session('success'))<p class="c-success full" role="status">Thanks, your message is in. We'll reply within one working day.</p>@endif
+                @if($errors->any())<div class="c-errors full" role="alert">{{ implode(' ', $errors->all()) }}</div>@endif
+                <label>Name<input name="name" type="text" autocomplete="name" placeholder="Sarah Collins" value="{{ old('name') }}" required></label>
+                <label>Work email<input name="email" type="email" autocomplete="email" placeholder="sarah@company.co.uk" value="{{ old('email') }}" required></label>
+                <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123" value="{{ old('phone') }}"></label>
                 <label>Your business
                     <select name="industry">
                         <option value="field-service" @selected($leadIndustry === 'field-service')>Field service or trades</option>
@@ -29,7 +31,7 @@
                         <option value="other" @selected($leadIndustry === 'other')>Something else</option>
                     </select>
                 </label>
-                <label class="full">What takes the most time right now?<textarea name="message" required placeholder="Quotes are priced by hand and invoices go out a week late."></textarea></label>
+                <label class="full">What takes the most time right now?<textarea name="message" required placeholder="Quotes are priced by hand and invoices go out a week late.">{{ old('message') }}</textarea></label>
                 <button class="full" type="submit">{{ $leadButton ?? 'Book my review' }}</button>
                 <small class="full">Or <a href="https://wa.me/923070861396" target="_blank" rel="noopener">message us on WhatsApp</a></small>
             </form>

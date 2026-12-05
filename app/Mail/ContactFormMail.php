@@ -19,7 +19,12 @@ class ContactFormMail extends Mailable
 
     public function build()
     {
-        return $this->subject('New Contact Form Submission')
+        $name = trim(($this->data['first_name'] ?? '') . ' ' . ($this->data['last_name'] ?? ''));
+        $company = !empty($this->data['company']) ? ' (' . $this->data['company'] . ')' : '';
+
+        // Hitting Reply goes straight to the person who filled in the form.
+        return $this->subject('Website enquiry: ' . $name . $company)
+            ->replyTo($this->data['email'], $name ?: null)
             ->view('emails.contact-form');
     }
 }
