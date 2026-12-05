@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Models\CaseStudy;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -81,58 +82,32 @@ class SitemapController extends Controller
             $base = "https://devlints.com";
             $now  = now();
 
-            // ✅ Add/adjust these to match your real URLs
             $staticPages = [
-                ['loc' => "{$base}/",            'changefreq' => 'weekly',  'priority' => '1.0'],
-                ['loc' => "{$base}/about-us",     'changefreq' => 'monthly', 'priority' => '0.6'],
-                ['loc' => "{$base}/contact-us",   'changefreq' => 'monthly', 'priority' => '0.8'],
-                ['loc' => "{$base}/careers",      'changefreq' => 'weekly',  'priority' => '0.6'],
-                ['loc' => "{$base}/blogs",    'changefreq' => 'daily',   'priority' => '0.7'],
+                ['loc' => "{$base}/",                            'changefreq' => 'weekly',  'priority' => '1.0'],
+                ['loc' => "{$base}/field-service",               'changefreq' => 'monthly', 'priority' => '0.9'],
+                ['loc' => "{$base}/logistics",                   'changefreq' => 'monthly', 'priority' => '0.9'],
+                ['loc' => "{$base}/commerce",                    'changefreq' => 'monthly', 'priority' => '0.9'],
+                ['loc' => "{$base}/automations",                 'changefreq' => 'monthly', 'priority' => '0.8'],
+                ['loc' => "{$base}/services",                    'changefreq' => 'monthly', 'priority' => '0.8'],
+                ['loc' => "{$base}/work",                        'changefreq' => 'monthly', 'priority' => '0.8'],
+                ['loc' => "{$base}/work/uk-tree-care-platform",  'changefreq' => 'monthly', 'priority' => '0.8'],
+                ['loc' => "{$base}/dedicated-team",              'changefreq' => 'monthly', 'priority' => '0.6'],
+                ['loc' => "{$base}/about-us",                    'changefreq' => 'monthly', 'priority' => '0.6'],
+                ['loc' => "{$base}/contact-us",                  'changefreq' => 'monthly', 'priority' => '0.8'],
+                ['loc' => "{$base}/products",                    'changefreq' => 'monthly', 'priority' => '0.5'],
+                ['loc' => "{$base}/careers",                     'changefreq' => 'monthly', 'priority' => '0.4'],
+                ['loc' => "{$base}/blogs",                       'changefreq' => 'weekly',  'priority' => '0.5'],
+                ['loc' => "{$base}/privacy-policy",              'changefreq' => 'yearly',  'priority' => '0.2'],
+                ['loc' => "{$base}/terms-conditions",            'changefreq' => 'yearly',  'priority' => '0.2'],
             ];
 
-            // ✅ Services pages
-            $serviceSlugs = [
-                'web-app-development',
-                'mobile-app-development',
-                'blockchain-development',
-                'ecommerce-development',
-                'wordpress-development',
-                'digital-marketing',
-                'quality-assurance',
-                'full-stack-development',
-                'ai-development',
-                'game-development',
-                'android-ios-app-development',
-                 'ui-ux-development',
-            ];
+            $all = $staticPages;
 
-            $services = collect($serviceSlugs)->map(fn ($slug) => [
-                'loc' => "{$base}/services/{$slug}",
-                'changefreq' => 'monthly',
-                'priority' => '0.7',
-            ])->all();
-
-            // ✅ Hire pages
-            $hireSlugs = [
-                'hire-web-app-developers',
-                'hire-mobile-app-developers',
-                'hire-block-chain-developers',
-                'hire-ui-ux-developers',
-                'hire-ecommerce-developers',
-                'hire-wordpress-developers',
-                'hire-digital-marketers',
-                'hire-quality-assurance',
-                'hire-full-stack-developers',
-                'hire-ai-developers',
-            ];
-
-            $hire = collect($hireSlugs)->map(fn ($slug) => [
-                'loc' => "{$base}/hire/{$slug}",
-                'changefreq' => 'monthly',
-                'priority' => '0.6',
-            ])->all();
-
-            $all = array_merge($staticPages, $services, $hire);
+            // Case studies managed in the admin
+            CaseStudy::query()->whereNotNull('slug')->select(['slug', 'updated_at'])->get()
+                ->each(function ($cs) use (&$all, $base) {
+                    $all[] = ['loc' => "{$base}/case-study/{$cs->slug}", 'changefreq' => 'monthly', 'priority' => '0.6', 'lastmod' => $cs->updated_at];
+                });
 
             $xml  = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
             $xml .= "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
@@ -140,7 +115,7 @@ class SitemapController extends Controller
             foreach ($all as $item) {
                 $xml .= $this->urlTag(
                     $item['loc'],
-                    $now, // static pages lastmod
+                    $item['lastmod'] ?? $now, // static pages lastmod
                     $item['changefreq'] ?? null,
                     $item['priority'] ?? null
                 );

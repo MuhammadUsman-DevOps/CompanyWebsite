@@ -11,19 +11,14 @@ class DevlintsController extends Controller
 {
     public function homeView(Request $request)
     {
-        $blogs = Blog::where('status', 'published')
-            // ->whereNull('product_id')
-            ->take(3)->get();
-        
-        $caseStudies = CaseStudy::take(4)->get(); // Fetch all records
-        return view('devlints.index',  compact('blogs','caseStudies'));
+        return view('site.home_c');
     }
 
 
 
     public function aboutView(Request $request)
     {
-        return view('devlints.about');
+        return view('site.about');
     }
 
     public function serviceDetailView(Request $request)
@@ -40,7 +35,7 @@ class DevlintsController extends Controller
 
     public function contactUsView(Request $request)
     {
-        return view('devlints.contact');
+        return view('site.contact');
     }
 
     public function careerView(Request $request)

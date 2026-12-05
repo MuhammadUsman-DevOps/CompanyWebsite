@@ -1,7 +1,9 @@
-@extends('layouts.master')
+@extends('layouts.site_c')
+@section('no_auto_crumbs', '1')
+@section('page_type', 'CollectionPage')
 @section('title', 'Blog | Devlints Insights on Web, Mobile, SaaS & AI')
 
-@section('meta_description', 'Read Devlints blogs on web app development, mobile apps, SaaS, AI, eCommerce, UI/UX, QA, and digital growth. Practical guides, checklists, and engineering insights for startups and businesses.')
+@section('meta_description', 'Guides from the Devlints team on operations software, automation, AI document processing and the products we build.')
 
 @section('meta_keywords', 'devlints blog, web development blog, mobile app development blog, saas blog, ai development blog, ecommerce development blog, ui ux blog, software testing qa blog, digital marketing blog')
 
@@ -66,187 +68,49 @@
     </script>
 @endpush
 
-@push('styles')
-
-    <style>
-        .filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 30px;
-}
-
-.pill {
-    padding: 8px 20px;
-    border-radius: 50px;
-    border: 1px solid #007bff;
-    color: #007bff;
-    text-decoration: none;
-    font-size: 14px;
-    transition: all 0.3s ease;
-}
-
-.pill:hover, .pill.active {
-    background-color: #007bff;
-    color: white;
-}
-
-        body{
-            background: linear-gradient(135deg, #e0f2fe 0%, #f5f7fa 100%);
-            overflow: hidden;
-            position: relative;
-
-        }
-        .all-blog-container {
-            max-width: 90%;
-            margin: auto;
-            padding: 120px 20px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-
-        }
-
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent);
-            border-radius: 50%;
-            overflow: hidden;
-            z-index: -1;
-
-        }
-
-        .search-bar {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 30px;
-        }
-
-        .search-bar input {
-            width: 100%;
-            max-width: 500px;
-            padding: 10px;
-            font-size: 16px;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .search-bar input:focus {
-            border-color: #007bff;
-        }
-
-        .blog-list {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .blog-post {
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .blog-post img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 5px;
-            margin-bottom: 15px;
-        }
-
-        .blog-post h2 {
-            margin: 0 0 15px;
-            font-size: 20px;
-            color: #333;
-        }
-
-        .blog-post a {
-            display: inline-block;
-            padding: 10px 20px;
-            background: #007bff;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            margin-top: auto;
-        }
-
-        .blog-post a:hover {
-            background: #0056b3;
-        }
-
-        .blog-post.hidden {
-            display: none;
-        }
-
-        @media (max-width: 900px) {
-            .blog-list {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .blog-list {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-
-@endpush
-
 @section('content')
 
-    <div class="all-blog-container">
-      
-
-        <div class="filter-pills">
-        <a href="{{ route('all_blogs', ['product' => 'all']) }}" 
-           class="pill {{ request('product') == 'all' || !request('product') ? 'active' : '' }}">
-           All Blogs
-        </a>
-        
-        @foreach($products as $product)
-            <a href="{{ route('all_blogs', ['product' => $product->id]) }}" 
-               class="pill {{ request('product') == $product->id ? 'active' : '' }}">
-               {{ $product->name }}
-            </a>
-        @endforeach
+<section class="c-page-hero">
+    <div class="c-wrap">
+        <p class="c-crumb"><a href="{{ route('home') }}">Home</a><span>/</span>Blog</p>
+        <h1 class="c-h1">Guides and notes from our team.</h1>
+        <p class="c-lead">Practical write-ups on automation, operations software and the products we build and run.</p>
     </div>
-        <div class="blog-list" id="blogList">
+</section>
 
-            @foreach($blogs as $blog)
-            <div class="blog-post" data-title="{{$blog->title}}">
-                <img src="{{asset('storage/'. $blog->featured_image)}}" alt="{{ $blog->title }}">
-                <h2> {{$blog->title}} </h2>
-                <a href="{{route('blog_detail', $blog->slug)}}">Read More</a>
+<section class="c-sec" style="padding-top:clamp(24px,4vw,40px)">
+    <div class="c-wrap">
+        @if(isset($products) && $products->count())
+            <nav class="c-filter" aria-label="Filter posts by product">
+                <a href="{{ route('all_blogs') }}" class="{{ !request('product') || request('product') === 'all' ? 'is-on' : '' }}">All posts</a>
+                @foreach($products as $product)
+                    <a href="{{ route('all_blogs', ['product' => $product->id]) }}" class="{{ request('product') == $product->id ? 'is-on' : '' }}">{{ $product->name }}</a>
+                @endforeach
+            </nav>
+        @endif
+
+        @if($blogs->count())
+            <div class="c-posts">
+                @foreach($blogs as $blog)
+                    <a class="c-post" href="{{ route('blog_detail', $blog->slug) }}">
+                        @if($blog->featured_image)
+                            <img src="{{ asset('storage/' . $blog->featured_image) }}" alt="" loading="lazy">
+                        @endif
+                        <div>
+                            @if($blog->published_at)<small>{{ $blog->published_at->format('j M Y') }}</small>@endif
+                            <h3>{{ $blog->title }}</h3>
+                            @if($blog->meta_description)<p>{{ \Illuminate\Support\Str::limit($blog->meta_description, 140) }}</p>@endif
+                            <span class="c-link" style="margin-top:auto;padding-top:6px">Read the post</span>
+                        </div>
+                    </a>
+                @endforeach
             </div>
-            @endforeach
-
-
-        </div>
+        @else
+            <div class="c-empty">No posts here yet. <a class="c-link" href="{{ route('all_blogs') }}">See all posts</a></div>
+        @endif
     </div>
+</section>
+
+@include('partials.c_lead')
 
 @endsection
-
-@push('scripts')
-
-   
-
-@endpush
-
-

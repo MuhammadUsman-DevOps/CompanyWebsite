@@ -12,7 +12,6 @@ Disallow: /email/
 Disallow: /verify-email
 Disallow: /logout
 Disallow: /api/
-Disallow: /storage/
 Disallow: /vendor/
 Disallow: /_debugbar/
 Disallow: /telescope/
@@ -21,6 +20,7 @@ Disallow: /nova/
 Disallow: /sanctum/
 Disallow: /livewire/
 
+Allow: /*?page=
 Disallow: /*?*
 
 Sitemap: https://devlints.com/sitemap.xml
