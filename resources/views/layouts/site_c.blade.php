@@ -118,7 +118,7 @@
     </script>
 
     <link rel="preload" href="{{ asset('static/fonts/onest-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('static/css/site-c.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('static/css/site-c.css') }}?v=4">
     @stack('structured_data')
     @hasSection('structured_data')
         @yield('structured_data')

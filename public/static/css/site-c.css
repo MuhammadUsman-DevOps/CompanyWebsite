@@ -1119,3 +1119,8 @@ body.s-body .c-wa, body.s-body .c-wa:hover { color: var(--c-accent-ink); }
     .c-chapter { padding-left: 34px; }
     .c-proof-stat { padding-left: 0; border-left: 0; }
 }
+
+/* Form feedback inside the white lead form card (always light) */
+.c-lead-box .c-form .c-success, .c-lead-box .c-form .c-errors { margin: 0; max-width: none; font-size: 14.5px; line-height: 1.5; color: #0B1330; }
+.c-lead-box .c-form .c-success { background: #DDF3E8; border-left-color: #0F8A57; font-weight: 500; }
+.c-lead-box .c-form .c-errors { background: #FDE8E8; border-left-color: #C2410C; }
